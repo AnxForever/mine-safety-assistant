@@ -39,9 +39,6 @@ export async function handle(
 }
 
 async function request(req: NextRequest) {
-  const controller = new AbortController();
-
-  // alibaba use base url or just remove the path
   let path = `${req.nextUrl.pathname}`.replaceAll(ApiPath.DeepSeek, "");
 
   let baseUrl = serverConfig.deepseekUrl || DEEPSEEK_BASE_URL;
@@ -57,36 +54,16 @@ async function request(req: NextRequest) {
   console.log("[Proxy] ", path);
   console.log("[Base Url]", baseUrl);
 
-  const timeoutId = setTimeout(
-    () => {
-      controller.abort();
-    },
-    10 * 60 * 1000,
-  );
-
   const fetchUrl = `${baseUrl}${path}`;
-  const fetchOptions: RequestInit = {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: req.headers.get("Authorization") ?? "",
-    },
-    method: req.method,
-    body: req.body,
-    redirect: "manual",
-    // @ts-ignore
-    duplex: "half",
-    signal: controller.signal,
-  };
+  const authHeader = req.headers.get("Authorization") ?? "";
 
-  // #1815 try to refuse some request to some models
-  if (serverConfig.customModels && req.body) {
+  // Read body for model filtering
+  let body: string | ReadableStream<Uint8Array> = req.body!;
+  if (serverConfig.customModels) {
     try {
-      const clonedBody = await req.text();
-      fetchOptions.body = clonedBody;
-
-      const jsonBody = JSON.parse(clonedBody) as { model?: string };
-
-      // not undefined and is false
+      const bodyText = await req.text();
+      body = bodyText;
+      const jsonBody = JSON.parse(bodyText) as { model?: string };
       if (
         isModelNotavailableInServer(
           serverConfig.customModels,
@@ -99,22 +76,31 @@ async function request(req: NextRequest) {
             error: true,
             message: `you are not allowed to use ${jsonBody?.model} model`,
           },
-          {
-            status: 403,
-          },
+          { status: 403 },
         );
       }
     } catch (e) {
       console.error(`[DeepSeek] filter`, e);
     }
   }
+
+  const fetchOptions: RequestInit = {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: authHeader,
+    },
+    method: req.method,
+    body: body as BodyInit,
+    // @ts-ignore - duplex is valid but not in TypeScript types
+    duplex: "half",
+  };
+
   try {
     const res = await fetch(fetchUrl, fetchOptions);
+    console.log("[DeepSeek] response status:", res.status);
 
-    // to prevent browser prompt for credentials
     const newHeaders = new Headers(res.headers);
     newHeaders.delete("www-authenticate");
-    // to disable nginx buffering
     newHeaders.set("X-Accel-Buffering", "no");
 
     return new Response(res.body, {
@@ -122,7 +108,8 @@ async function request(req: NextRequest) {
       statusText: res.statusText,
       headers: newHeaders,
     });
-  } finally {
-    clearTimeout(timeoutId);
+  } catch (e) {
+    console.error("[DeepSeek] fetch failed:", e);
+    return NextResponse.json(prettyObject(e));
   }
 }

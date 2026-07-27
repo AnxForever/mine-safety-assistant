@@ -9,10 +9,10 @@ import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
 
 export const metadata: Metadata = {
-  title: "NextChat",
-  description: "Your personal ChatGPT Chat Bot.",
+  title: "矿山安全助手",
+  description: "矿山安全隐患分析与治理方案专家系统",
   appleWebApp: {
-    title: "NextChat",
+    title: "矿山安全助手",
     statusBarStyle: "default",
   },
 };
@@ -43,11 +43,15 @@ export default function RootLayout({
           content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
         />
         <link
+          rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235c4033'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f0a030'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E"
+        />
+        <link
           rel="manifest"
           href="/site.webmanifest"
           crossOrigin="use-credentials"
         ></link>
-        <script src="/serviceWorkerRegister.js" defer></script>
       </head>
       <body>
         {children}

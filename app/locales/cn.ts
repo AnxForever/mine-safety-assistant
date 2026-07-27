@@ -49,7 +49,7 @@ const cn = {
       Stop: "停止",
       Retry: "重试",
       Pin: "固定",
-      PinToastContent: "已将 1 条对话固定至预设提示词",
+      PinToastContent: "已将 1 条对话固定至分析格式",
       PinToastAction: "查看",
       Delete: "删除",
       Edit: "编辑",
@@ -61,7 +61,7 @@ const cn = {
     },
     Commands: {
       new: "新建聊天",
-      newm: "从面具新建聊天",
+      newm: "从聊天助手新建聊天",
       next: "下一个聊天",
       prev: "上一个聊天",
       clear: "清除上下文",
@@ -77,7 +77,7 @@ const cn = {
         dark: "深色模式",
       },
       Prompt: "快捷指令",
-      Masks: "所有面具",
+      Masks: "所有聊天助手",
       Clear: "清除聊天",
       Settings: "对话设置",
       UploadImage: "上传图片",
@@ -96,9 +96,9 @@ const cn = {
     StopSpeak: "停止",
     Config: {
       Reset: "清除记忆",
-      SaveAs: "存为面具",
+      SaveAs: "存为聊天助手",
     },
-    IsContext: "预设提示词",
+    IsContext: "分析格式",
     ShortcutKey: {
       Title: "键盘快捷方式",
       newChat: "打开新聊天",
@@ -115,14 +115,14 @@ const cn = {
     Download: "下载文件",
     Share: "分享到 ShareGPT",
     MessageFromYou: "用户",
-    MessageFromChatGPT: "ChatGPT",
+    MessageFromChatGPT: "矿山安全助手",
     Format: {
       Title: "导出格式",
       SubTitle: "可以导出 Markdown 文本或者 PNG 图片",
     },
     IncludeContext: {
-      Title: "包含面具上下文",
-      SubTitle: "是否在消息中展示面具上下文",
+      Title: "包含聊天助手上下文",
+      SubTitle: "是否在消息中展示聊天助手上下文",
     },
     Steps: {
       Select: "选取",
@@ -192,7 +192,8 @@ const cn = {
     },
     InjectSystemPrompts: {
       Title: "注入系统级提示信息",
-      SubTitle: "强制给每次请求的消息列表开头添加一个模拟 ChatGPT 的系统提示",
+      SubTitle:
+        "强制给每次请求的消息列表开头添加一个模拟 矿山安全助手 的系统提示",
     },
     InputTemplate: {
       Title: "用户输入预处理",
@@ -259,18 +260,18 @@ const cn = {
 
       LocalState: "本地数据",
       Overview: (overview: any) => {
-        return `${overview.chat} 次对话，${overview.message} 条消息，${overview.prompt} 条提示词，${overview.mask} 个面具`;
+        return `${overview.chat} 次对话，${overview.message} 条消息，${overview.prompt} 条提示词，${overview.mask} 个聊天助手`;
       },
       ImportFailed: "导入失败",
     },
     Mask: {
       Splash: {
-        Title: "面具启动页",
-        SubTitle: "新建聊天时，展示面具启动页",
+        Title: "聊天助手启动页",
+        SubTitle: "新建聊天时，展示聊天助手启动页",
       },
       Builtin: {
-        Title: "隐藏内置面具",
-        SubTitle: "在所有面具列表中隐藏内置面具",
+        Title: "隐藏内置聊天助手",
+        SubTitle: "在所有聊天助手列表中隐藏内置聊天助手",
       },
     },
     Prompt: {
@@ -651,7 +652,7 @@ const cn = {
     Failed: "下载失败。",
   },
   Context: {
-    Toast: (x: any) => `包含 ${x} 条预设提示词`,
+    Toast: (x: any) => `包含 ${x} 条分析格式`,
     Edit: "当前对话设置",
     Add: "新增一条对话",
     Clear: "上下文已清除",
@@ -722,11 +723,11 @@ const cn = {
     },
   },
   Mask: {
-    Name: "面具",
+    Name: "聊天助手",
     Page: {
-      Title: "预设角色面具",
-      SubTitle: (count: number) => `${count} 个预设角色定义`,
-      Search: "搜索角色面具",
+      Title: "安全工具聊天助手",
+      SubTitle: (count: number) => `${count} 个安全工具定义`,
+      Search: "搜索角色聊天助手",
       Create: "新建",
     },
     Item: {
@@ -739,7 +740,7 @@ const cn = {
     },
     EditModal: {
       Title: (readonly: boolean) =>
-        `编辑预设面具 ${readonly ? "（只读）" : ""}`,
+        `编辑预设聊天助手 ${readonly ? "（只读）" : ""}`,
       Download: "下载预设",
       Clone: "克隆预设",
     },
@@ -764,8 +765,8 @@ const cn = {
         SubTitle: "启用之后可以自动折叠/展开过长的代码块",
       },
       Share: {
-        Title: "分享此面具",
-        SubTitle: "生成此面具的直达链接",
+        Title: "分享此聊天助手",
+        SubTitle: "生成此聊天助手的直达链接",
         Action: "复制链接",
       },
     },
@@ -775,8 +776,8 @@ const cn = {
     Skip: "直接开始",
     NotShow: "不再展示",
     ConfirmNoShow: "确认禁用？禁用后可以随时在设置中重新启用。",
-    Title: "挑选一个面具",
-    SubTitle: "现在开始，与面具背后的灵魂思维碰撞",
+    Title: "挑选一个聊天助手",
+    SubTitle: "现在开始，与聊天助手背后的灵魂思维碰撞",
     More: "查看全部",
   },
 

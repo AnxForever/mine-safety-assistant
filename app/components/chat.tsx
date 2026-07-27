@@ -122,7 +122,7 @@ import { MsEdgeTTS, OUTPUT_FORMAT } from "../utils/ms_edge_tts";
 
 import { isEmpty } from "lodash-es";
 import { getModelProvider } from "../utils/model";
-import { RealtimeChat } from "@/app/components/realtime-chat";
+// import { RealtimeChat } from "@/app/components/realtime-chat";
 import clsx from "clsx";
 import { getAvailableClientsCount, isMcpEnabled } from "../mcp/actions";
 
@@ -2132,7 +2132,7 @@ function _Chat() {
               [styles["chat-side-panel-show"]]: showChatSidePanel,
             })}
           >
-            {showChatSidePanel && (
+            {/* showChatSidePanel && (
               <RealtimeChat
                 onClose={() => {
                   setShowChatSidePanel(false);
@@ -2141,7 +2141,7 @@ function _Chat() {
                   console.log("start voice");
                 }}
               />
-            )}
+            ) */}
           </div>
         </div>
       </div>

@@ -102,9 +102,10 @@ export const BOT_HELLO: ChatMessage = createMessage({
 });
 
 function createEmptySession(): ChatSession {
+  const mask = createEmptyMask();
   return {
     id: nanoid(),
-    topic: DEFAULT_TOPIC,
+    topic: mask.name || DEFAULT_TOPIC,
     memoryPrompt: "",
     messages: [],
     stat: {
@@ -115,7 +116,7 @@ function createEmptySession(): ChatSession {
     lastUpdate: Date.now(),
     lastSummarizeIndex: 0,
 
-    mask: createEmptyMask(),
+    mask: mask,
   };
 }
 
