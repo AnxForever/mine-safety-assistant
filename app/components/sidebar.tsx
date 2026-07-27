@@ -250,7 +250,7 @@ export function SideBar(props: { className?: string }) {
       {...props}
     >
       <SideBarHeader
-        title="矿山安全助手"
+        title="五举煤业"
         subTitle="隐患分析 · 治理方案 · 法规参考"
         shouldNarrow={shouldNarrow}
       >

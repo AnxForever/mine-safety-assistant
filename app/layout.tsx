@@ -9,10 +9,10 @@ import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
 
 export const metadata: Metadata = {
-  title: "矿山安全助手",
+  title: "五举煤业",
   description: "矿山安全隐患分析与治理方案专家系统",
   appleWebApp: {
-    title: "矿山安全助手",
+    title: "五举煤业",
     statusBarStyle: "default",
   },
 };

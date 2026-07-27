@@ -117,6 +117,24 @@ body {
   }
 }
 
+/* 矿山背景底图 - 高透明度保证聊天清晰 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("/mine-bg.png") center/cover no-repeat fixed;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* 内容层置于背景之上 */
+#__next,
+[data-tauri-drag-region] {
+  position: relative;
+  z-index: 1;
+}
+
 ::-webkit-scrollbar {
   --bar-width: 10px;
   width: var(--bar-width);

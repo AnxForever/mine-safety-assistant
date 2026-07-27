@@ -46,7 +46,7 @@ export const createEmptyMask = () =>
   ({
     id: nanoid(),
     avatar: "26cf",
-    name: "矿山安全专家",
+    name: "五举煤业安全专家",
     context: MINE_SAFETY_CONTEXT,
     syncGlobalConfig: false,
     modelConfig: {
