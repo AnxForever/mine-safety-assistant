@@ -40,6 +40,7 @@ export const CN_MASKS: BuiltinMask[] = [
     },
     lang: "cn",
     builtin: true,
+    hideContext: true,
     createdAt: 1753610000000,
   },
   {

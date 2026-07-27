@@ -49,6 +49,7 @@ export const createEmptyMask = () =>
     name: "五举煤业安全专家",
     context: MINE_SAFETY_CONTEXT,
     syncGlobalConfig: false,
+    hideContext: true,
     modelConfig: {
       ...useAppConfig.getState().modelConfig,
       model: "deepseek-chat",
