@@ -50,3 +50,12 @@ masks.json
 # mcp config
 app/mcp/mcp_config.json
 .env*
+
+# playwright 测试产物
+.playwright-mcp/
+
+# spec-workflow 本地工具目录
+.spec-workflow/
+
+# 本地截图
+*.png
