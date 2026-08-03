@@ -541,6 +541,47 @@
   }
 }
 
+/* 功能导航条——放在对话框输入框上面，文字按钮 */
+.chat-nav-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chat-nav-link {
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: var(--border-in-light);
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--hover-color);
+  }
+
+  &.chat-nav-link-active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .chat-nav-bar {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .chat-nav-link {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
 .chat-input-panel {
   position: relative;
   width: 100%;

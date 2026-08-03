@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useRef } from "react";
 
 import styles from "./home.module.scss";
 
@@ -7,15 +7,7 @@ import SettingsIcon from "../icons/settings.svg";
 
 import AddIcon from "../icons/add.svg";
 import DeleteIcon from "../icons/delete.svg";
-import MaskIcon from "../icons/mask.svg";
-import McpIcon from "../icons/mcp.svg";
 import DragIcon from "../icons/drag.svg";
-import DiscoveryIcon from "../icons/discovery.svg";
-import BrainIcon from "../icons/brain.svg";
-import FireIcon from "../icons/fire.svg";
-import PromptIcon from "../icons/prompt.svg";
-import LightningIcon from "../icons/lightning.svg";
-import ChartIcon from "../icons/chart.svg";
 
 import Locale from "../locales";
 
@@ -32,15 +24,8 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { isIOS, useMobileScreen } from "../utils";
 import dynamic from "next/dynamic";
-import { Selector, showConfirm } from "./ui-lib";
+import { showConfirm } from "./ui-lib";
 import clsx from "clsx";
-import { isMcpEnabled } from "../mcp/actions";
-
-const DISCOVERY = [
-  { name: Locale.Plugin.Name, path: Path.Plugins },
-  { name: "Stable Diffusion", path: Path.Sd },
-  { name: Locale.SearchChat.Page.Title, path: Path.SearchChat },
-];
 
 const ChatList = dynamic(async () => (await import("./chat-list")).ChatList, {
   loading: () => null,
@@ -232,21 +217,9 @@ export function SideBarTail(props: {
 export function SideBar(props: { className?: string }) {
   useHotKey();
   const { onDragStart, shouldNarrow } = useDragSideBar();
-  const [showDiscoverySelector, setshowDiscoverySelector] = useState(false);
   const navigate = useNavigate();
   const config = useAppConfig();
   const chatStore = useChatStore();
-  const [mcpEnabled, setMcpEnabled] = useState(false);
-
-  useEffect(() => {
-    // 检查 MCP 是否启用
-    const checkMcpStatus = async () => {
-      const enabled = await isMcpEnabled();
-      setMcpEnabled(enabled);
-      console.log("[SideBar] MCP enabled:", enabled);
-    };
-    checkMcpStatus();
-  }, []);
 
   return (
     <SideBarContainer
@@ -256,110 +229,9 @@ export function SideBar(props: { className?: string }) {
     >
       <SideBarHeader
         title="五举煤业"
-        subTitle="隐患分析 · 治理方案 · 法规参考"
+        subTitle="智慧安全管理平台"
         shouldNarrow={shouldNarrow}
-      >
-        <div className={styles["sidebar-header-bar"]}>
-          <IconButton
-            icon={<MaskIcon />}
-            text={shouldNarrow ? undefined : Locale.Mask.Name}
-            title="跟 AI 聊安全问题"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              if (config.dontShowMaskSplashScreen !== true) {
-                navigate(Path.NewChat, { state: { fromHome: true } });
-              } else {
-                navigate(Path.Masks, { state: { fromHome: true } });
-              }
-            }}
-            shadow
-          />
-          <IconButton
-            icon={<BrainIcon />}
-            text={shouldNarrow ? undefined : "风险辨识"}
-            title="查作业风险 · 看事故案例 · 查法规"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              navigate(Path.Knowledge, { state: { fromHome: true } });
-            }}
-            shadow
-          />
-          <IconButton
-            icon={<FireIcon />}
-            text={shouldNarrow ? undefined : "隐患闭环"}
-            title="登记隐患，盯整改到销号"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              navigate(Path.Hazard, { state: { fromHome: true } });
-            }}
-            shadow
-          />
-          <IconButton
-            icon={<PromptIcon />}
-            text={shouldNarrow ? undefined : "培训考试"}
-            title="安全规矩小测验，交卷能看答案"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              navigate(Path.Exam, { state: { fromHome: true } });
-            }}
-            shadow
-          />
-          <IconButton
-            icon={<LightningIcon />}
-            text={shouldNarrow ? undefined : "班前会"}
-            title="开工前把风险和注意事项讲明白"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              navigate(Path.Meeting, { state: { fromHome: true } });
-            }}
-            shadow
-          />
-          <IconButton
-            icon={<ChartIcon />}
-            text={shouldNarrow ? undefined : "安全看板"}
-            title="隐患、考试、班前会的数据统计"
-            className={styles["sidebar-bar-button"]}
-            onClick={() => {
-              navigate(Path.Dashboard, { state: { fromHome: true } });
-            }}
-            shadow
-          />
-          {mcpEnabled && (
-            <IconButton
-              icon={<McpIcon />}
-              text={shouldNarrow ? undefined : Locale.Mcp.Name}
-              className={styles["sidebar-bar-button"]}
-              onClick={() => {
-                navigate(Path.McpMarket, { state: { fromHome: true } });
-              }}
-              shadow
-            />
-          )}
-          <IconButton
-            icon={<DiscoveryIcon />}
-            text={shouldNarrow ? undefined : Locale.Discovery.Name}
-            className={styles["sidebar-bar-button"]}
-            onClick={() => setshowDiscoverySelector(true)}
-            shadow
-          />
-        </div>
-        {showDiscoverySelector && (
-          <Selector
-            items={[
-              ...DISCOVERY.map((item) => {
-                return {
-                  title: item.name,
-                  value: item.path,
-                };
-              }),
-            ]}
-            onClose={() => setshowDiscoverySelector(false)}
-            onSelection={(s) => {
-              navigate(s[0], { state: { fromHome: true } });
-            }}
-          />
-        )}
-      </SideBarHeader>
+      />
       <SideBarBody
         onClick={(e) => {
           if (e.target === e.currentTarget) {

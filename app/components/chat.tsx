@@ -11,9 +11,7 @@ import React, {
 
 import SendWhiteIcon from "../icons/send-white.svg";
 import BrainIcon from "../icons/brain.svg";
-import RenameIcon from "../icons/rename.svg";
 import EditIcon from "../icons/rename.svg";
-import ExportIcon from "../icons/share.svg";
 import ReturnIcon from "../icons/return.svg";
 import CopyIcon from "../icons/copy.svg";
 import SpeakIcon from "../icons/speak.svg";
@@ -22,10 +20,7 @@ import LoadingIcon from "../icons/three-dots.svg";
 import LoadingButtonIcon from "../icons/loading.svg";
 import PromptIcon from "../icons/prompt.svg";
 import MaskIcon from "../icons/mask.svg";
-import MaxIcon from "../icons/max.svg";
-import MinIcon from "../icons/min.svg";
 import ResetIcon from "../icons/reload.svg";
-import ReloadIcon from "../icons/reload.svg";
 import BreakIcon from "../icons/break.svg";
 import SettingsIcon from "../icons/chat-settings.svg";
 import DeleteIcon from "../icons/clear.svg";
@@ -98,7 +93,7 @@ import {
   showPrompt,
   showToast,
 } from "./ui-lib";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   CHAT_PAGE_SIZE,
   DEFAULT_TTS_ENGINE,
@@ -988,6 +983,40 @@ export function ShortcutKeyModal(props: { onClose: () => void }) {
   );
 }
 
+/** 聊天页功能导航条——放在输入框上方，文字按钮，矿工一眼看得懂 */
+function ChatNavBar() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isMobile = useMobileScreen();
+  const links = [
+    { path: Path.Chat, label: "聊天" },
+    { path: Path.Knowledge, label: "查风险" },
+    { path: Path.Hazard, label: "记隐患" },
+    { path: Path.Exam, label: "考一考" },
+    { path: Path.Meeting, label: "开班前会" },
+    { path: Path.Dashboard, label: "看数据" },
+  ];
+
+  return (
+    <nav className={styles["chat-nav-bar"]}>
+      {links.map((link) => (
+        <button
+          key={link.path}
+          className={clsx(
+            styles["chat-nav-link"],
+            !isMobile &&
+              location.pathname === link.path &&
+              styles["chat-nav-link-active"],
+          )}
+          onClick={() => navigate(link.path)}
+        >
+          {link.label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 function _Chat() {
   type RenderMessage = ChatMessage & { preview?: boolean };
 
@@ -1040,9 +1069,7 @@ function _Chat() {
     const pending = localStorage.getItem(PENDING_PROMPT_KEY);
     if (!pending) return;
     localStorage.removeItem(PENDING_PROMPT_KEY);
-    const builtin = BUILTIN_MASKS.find(
-      (m) => m.name === "五举煤业安全专家",
-    );
+    const builtin = BUILTIN_MASKS.find((m) => m.name === "五举煤业安全专家");
     if (builtin) {
       const safetyMask = {
         ...builtin,
@@ -1472,7 +1499,6 @@ function _Chat() {
   const clientConfig = useMemo(() => getClientConfig(), []);
 
   const autoFocus = !isMobileScreen; // wont auto focus on mobile screen
-  const showMaxIcon = !isMobileScreen && !clientConfig?.isApp;
 
   useCommand({
     fill: setUserInput,
@@ -1744,55 +1770,6 @@ function _Chat() {
             <div className="window-header-sub-title">
               {Locale.Chat.SubTitle(session.messages.length)}
             </div>
-          </div>
-          <div className="window-actions">
-            <div className="window-action-button">
-              <IconButton
-                icon={<ReloadIcon />}
-                bordered
-                title={Locale.Chat.Actions.RefreshTitle}
-                onClick={() => {
-                  showToast(Locale.Chat.Actions.RefreshToast);
-                  chatStore.summarizeSession(true, session);
-                }}
-              />
-            </div>
-            {!isMobileScreen && (
-              <div className="window-action-button">
-                <IconButton
-                  icon={<RenameIcon />}
-                  bordered
-                  title={Locale.Chat.EditMessage.Title}
-                  aria={Locale.Chat.EditMessage.Title}
-                  onClick={() => setIsEditingMessage(true)}
-                />
-              </div>
-            )}
-            <div className="window-action-button">
-              <IconButton
-                icon={<ExportIcon />}
-                bordered
-                title={Locale.Chat.Actions.Export}
-                onClick={() => {
-                  setShowExport(true);
-                }}
-              />
-            </div>
-            {showMaxIcon && (
-              <div className="window-action-button">
-                <IconButton
-                  icon={config.tightBorder ? <MinIcon /> : <MaxIcon />}
-                  bordered
-                  title={Locale.Chat.Actions.FullScreen}
-                  aria={Locale.Chat.Actions.FullScreen}
-                  onClick={() => {
-                    config.update(
-                      (config) => (config.tightBorder = !config.tightBorder),
-                    );
-                  }}
-                />
-              </div>
-            )}
           </div>
 
           <PromptToast
@@ -2073,6 +2050,7 @@ function _Chat() {
                 })}
             </div>
             <div className={styles["chat-input-panel"]}>
+              <ChatNavBar />
               <PromptHints
                 prompts={promptHints}
                 onPromptSelect={onPromptSelect}
