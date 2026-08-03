@@ -54,6 +54,11 @@ export enum Path {
   Artifacts = "/artifacts",
   SearchChat = "/search-chat",
   McpMarket = "/mcp-market",
+  Knowledge = "/knowledge",
+  Hazard = "/hazard",
+  Exam = "/exam",
+  Meeting = "/meeting",
+  Dashboard = "/dashboard",
 }
 
 export enum ApiPath {
@@ -98,6 +103,9 @@ export enum StoreKey {
   Sync = "sync",
   SdList = "sd-list",
   Mcp = "mcp-store",
+  Hazard = "hazard-store",
+  Exam = "exam-store",
+  Meeting = "meeting-store",
 }
 
 export const DEFAULT_SIDEBAR_WIDTH = 300;
@@ -108,6 +116,8 @@ export const NARROW_SIDEBAR_WIDTH = 100;
 export const ACCESS_CODE_PREFIX = "nk-";
 
 export const LAST_INPUT_KEY = "last-input";
+/** 业务模块（隐患闭环等）发来的待发送消息，聊天页挂载时消费 */
+export const PENDING_PROMPT_KEY = "pending-prompt";
 export const UNFINISHED_INPUT = (id: string) => "unfinished-input-" + id;
 
 export const STORAGE_KEY = "chatgpt-next-web";

@@ -11,6 +11,11 @@ import MaskIcon from "../icons/mask.svg";
 import McpIcon from "../icons/mcp.svg";
 import DragIcon from "../icons/drag.svg";
 import DiscoveryIcon from "../icons/discovery.svg";
+import BrainIcon from "../icons/brain.svg";
+import FireIcon from "../icons/fire.svg";
+import PromptIcon from "../icons/prompt.svg";
+import LightningIcon from "../icons/lightning.svg";
+import ChartIcon from "../icons/chart.svg";
 
 import Locale from "../locales";
 
@@ -258,6 +263,7 @@ export function SideBar(props: { className?: string }) {
           <IconButton
             icon={<MaskIcon />}
             text={shouldNarrow ? undefined : Locale.Mask.Name}
+            title="跟 AI 聊安全问题"
             className={styles["sidebar-bar-button"]}
             onClick={() => {
               if (config.dontShowMaskSplashScreen !== true) {
@@ -265,6 +271,56 @@ export function SideBar(props: { className?: string }) {
               } else {
                 navigate(Path.Masks, { state: { fromHome: true } });
               }
+            }}
+            shadow
+          />
+          <IconButton
+            icon={<BrainIcon />}
+            text={shouldNarrow ? undefined : "风险辨识"}
+            title="查作业风险 · 看事故案例 · 查法规"
+            className={styles["sidebar-bar-button"]}
+            onClick={() => {
+              navigate(Path.Knowledge, { state: { fromHome: true } });
+            }}
+            shadow
+          />
+          <IconButton
+            icon={<FireIcon />}
+            text={shouldNarrow ? undefined : "隐患闭环"}
+            title="登记隐患，盯整改到销号"
+            className={styles["sidebar-bar-button"]}
+            onClick={() => {
+              navigate(Path.Hazard, { state: { fromHome: true } });
+            }}
+            shadow
+          />
+          <IconButton
+            icon={<PromptIcon />}
+            text={shouldNarrow ? undefined : "培训考试"}
+            title="安全规矩小测验，交卷能看答案"
+            className={styles["sidebar-bar-button"]}
+            onClick={() => {
+              navigate(Path.Exam, { state: { fromHome: true } });
+            }}
+            shadow
+          />
+          <IconButton
+            icon={<LightningIcon />}
+            text={shouldNarrow ? undefined : "班前会"}
+            title="开工前把风险和注意事项讲明白"
+            className={styles["sidebar-bar-button"]}
+            onClick={() => {
+              navigate(Path.Meeting, { state: { fromHome: true } });
+            }}
+            shadow
+          />
+          <IconButton
+            icon={<ChartIcon />}
+            text={shouldNarrow ? undefined : "安全看板"}
+            title="隐患、考试、班前会的数据统计"
+            className={styles["sidebar-bar-button"]}
+            onClick={() => {
+              navigate(Path.Dashboard, { state: { fromHome: true } });
             }}
             shadow
           />

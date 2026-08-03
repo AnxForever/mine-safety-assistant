@@ -104,13 +104,15 @@ import {
   DEFAULT_TTS_ENGINE,
   ModelProvider,
   Path,
+  PENDING_PROMPT_KEY,
   REQUEST_TIMEOUT_MS,
   ServiceProvider,
   UNFINISHED_INPUT,
 } from "../constant";
 import { Avatar } from "./emoji";
 import { ContextPrompts, MaskAvatar, MaskConfig } from "./mask";
-import { useMaskStore } from "../store/mask";
+import { Mask, useMaskStore } from "../store/mask";
+import { BUILTIN_MASKS } from "../masks";
 import { ChatCommandPrefix, useChatCommand, useCommand } from "../command";
 import { prettyObject } from "../utils/format";
 import { ExportMessageModal } from "./exporter";
@@ -1031,6 +1033,37 @@ function _Chat() {
   const [hitBottom, setHitBottom] = useState(true);
   const isMobileScreen = useMobileScreen();
   const navigate = useNavigate();
+
+  // 消费业务模块发来的待发送消息（如隐患闭环的"问 AI 咋办"）
+  // 挂载时检查一次，用安全专家面具开新会话并自动发送
+  useEffect(() => {
+    const pending = localStorage.getItem(PENDING_PROMPT_KEY);
+    if (!pending) return;
+    localStorage.removeItem(PENDING_PROMPT_KEY);
+    const builtin = BUILTIN_MASKS.find(
+      (m) => m.name === "五举煤业安全专家",
+    );
+    if (builtin) {
+      const safetyMask = {
+        ...builtin,
+        id: `builtin-${builtin.name}`,
+        modelConfig: {
+          ...useAppConfig.getState().modelConfig,
+          ...builtin.modelConfig,
+        },
+      } as Mask;
+      chatStore.newSession(safetyMask);
+    } else {
+      chatStore.newSession();
+    }
+    // 直接同步发送（onUserInput 走 store，不依赖渲染时序；
+    // 不能用 setTimeout——StrictMode 下 effect 的 cleanup 会把它清掉）
+    useChatStore
+      .getState()
+      .onUserInput(pending)
+      .catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [attachImages, setAttachImages] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
 

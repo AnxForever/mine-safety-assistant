@@ -80,6 +80,38 @@ const McpMarketPage = dynamic(
   },
 );
 
+const KnowledgePage = dynamic(
+  async () => (await import("./knowledge")).KnowledgePage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
+const HazardPage = dynamic(
+  async () => (await import("./hazard")).HazardPage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
+const ExamPage = dynamic(async () => (await import("./exam")).ExamPage, {
+  loading: () => <Loading noLogo />,
+});
+
+const MeetingPage = dynamic(
+  async () => (await import("./meeting")).MeetingPage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
+const DashboardPage = dynamic(
+  async () => (await import("./dashboard")).DashboardPage,
+  {
+    loading: () => <Loading noLogo />,
+  },
+);
+
 export function useSwitchTheme() {
   const config = useAppConfig();
 
@@ -200,6 +232,11 @@ function Screen() {
             <Route path={Path.Chat} element={<Chat />} />
             <Route path={Path.Settings} element={<Settings />} />
             <Route path={Path.McpMarket} element={<McpMarketPage />} />
+            <Route path={Path.Knowledge} element={<KnowledgePage />} />
+            <Route path={Path.Hazard} element={<HazardPage />} />
+            <Route path={Path.Exam} element={<ExamPage />} />
+            <Route path={Path.Meeting} element={<MeetingPage />} />
+            <Route path={Path.Dashboard} element={<DashboardPage />} />
           </Routes>
         </WindowContent>
       </>
