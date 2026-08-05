@@ -72,16 +72,8 @@ const en: LocaleType = {
     InputActions: {
       Stop: "Stop",
       ToBottom: "To Latest",
-      Theme: {
-        auto: "Auto",
-        light: "Light Theme",
-        dark: "Dark Theme",
-      },
-      Prompt: "Prompts",
-      Masks: "Masks",
       Clear: "Clear Context",
       Settings: "Settings",
-      UploadImage: "Upload Images",
     },
     Rename: "Rename Chat",
     Typing: "Typing…",

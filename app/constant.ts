@@ -46,14 +46,7 @@ export enum Path {
   Chat = "/chat",
   Settings = "/settings",
   NewChat = "/new-chat",
-  Masks = "/masks",
-  Plugins = "/plugins",
   Auth = "/auth",
-  Sd = "/sd",
-  SdNew = "/sd-new",
-  Artifacts = "/artifacts",
-  SearchChat = "/search-chat",
-  McpMarket = "/mcp-market",
   Knowledge = "/knowledge",
   Hazard = "/hazard",
   Exam = "/exam",
@@ -94,15 +87,10 @@ export enum FileName {
 
 export enum StoreKey {
   Chat = "chat-next-web-store",
-  Plugin = "chat-next-web-plugin",
   Access = "access-control",
   Config = "app-config",
   Mask = "mask-store",
   Prompt = "prompt-store",
-  Update = "chat-update",
-  Sync = "sync",
-  SdList = "sd-list",
-  Mcp = "mcp-store",
   Hazard = "hazard-store",
   Exam = "exam-store",
   Meeting = "meeting-store",
@@ -503,7 +491,7 @@ export const VISION_MODEL_REGEXES = [
   /o3/,
   /o4-mini/,
   /grok-4/i,
-  /gpt-5/
+  /gpt-5/,
 ];
 
 export const EXCLUDE_VISION_MODEL_REGEXES = [/claude-3-5-haiku-20241022/];
@@ -571,7 +559,7 @@ const googleModels = [
   "gemini-2.0-pro-exp",
   "gemini-2.0-pro-exp-02-05",
   "gemini-2.5-pro-preview-06-05",
-  "gemini-2.5-pro"
+  "gemini-2.5-pro",
 ];
 
 const anthropicModels = [

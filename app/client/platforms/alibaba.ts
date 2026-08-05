@@ -5,7 +5,6 @@ import {
   useAppConfig,
   useChatStore,
   ChatMessageTool,
-  usePluginStore,
 } from "@/app/store";
 import {
   preProcessImageContentForAlibabaDashScope,
@@ -156,11 +155,7 @@ export class QwenApi implements LLMApi {
       );
 
       if (shouldStream) {
-        const [tools, funcs] = usePluginStore
-          .getState()
-          .getAsTools(
-            useChatStore.getState().currentSession().mask?.plugin || [],
-          );
+        const [tools, funcs]: [any[], Record<string, Function>] = [[], {}];
         return streamWithThink(
           chatPath,
           requestPayload,
