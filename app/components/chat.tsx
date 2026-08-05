@@ -789,34 +789,82 @@ export function ShortcutKeyModal(props: { onClose: () => void }) {
   );
 }
 
-/** 聊天页功能导航条——放在输入框上方，文字按钮，矿工一眼看得懂 */
+import {
+  ChatCircleDots,
+  MagnifyingGlass,
+  Warning,
+  ClipboardText,
+  UsersThree,
+  ChartBar,
+} from "@phosphor-icons/react";
+
+/* 矿用安全平台图标——Phosphor 图标库，统一 weight="regular" size={20} */
+
+/** 聊天页功能导航条——图标+文字卡片，匹配五举煤业四模块方案 */
 function ChatNavBar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isMobile = useMobileScreen();
-  const links = [
-    { path: Path.Chat, label: "聊天" },
-    { path: Path.Knowledge, label: "查风险" },
-    { path: Path.Hazard, label: "记隐患" },
-    { path: Path.Exam, label: "考一考" },
-    { path: Path.Meeting, label: "开班前会" },
-    { path: Path.Dashboard, label: "看数据" },
+  const links: {
+    path: string;
+    label: string;
+    icon: React.ReactNode;
+    accent: string;
+  }[] = [
+    {
+      path: Path.Chat,
+      label: "问AI",
+      icon: <ChatCircleDots weight="regular" size={20} />,
+      accent: "#6366f1",
+    },
+    {
+      path: Path.Knowledge,
+      label: "查风险",
+      icon: <MagnifyingGlass weight="regular" size={20} />,
+      accent: "#f59e0b",
+    },
+    {
+      path: Path.Hazard,
+      label: "记隐患",
+      icon: <Warning weight="regular" size={20} />,
+      accent: "#ef4444",
+    },
+    {
+      path: Path.Exam,
+      label: "考一考",
+      icon: <ClipboardText weight="regular" size={20} />,
+      accent: "#8b5cf6",
+    },
+    {
+      path: Path.Meeting,
+      label: "班前会",
+      icon: <UsersThree weight="regular" size={20} />,
+      accent: "#10b981",
+    },
+    {
+      path: Path.Dashboard,
+      label: "看数据",
+      icon: <ChartBar weight="regular" size={20} />,
+      accent: "#06b6d4",
+    },
   ];
 
   return (
     <nav className={styles["chat-nav-bar"]}>
-      {links.map((link) => (
+      {links.map(({ path, label, icon, accent }) => (
         <button
-          key={link.path}
+          key={path}
           className={clsx(
-            styles["chat-nav-link"],
+            styles["chat-nav-card"],
             !isMobile &&
-              location.pathname === link.path &&
-              styles["chat-nav-link-active"],
+              location.pathname === path &&
+              styles["chat-nav-card-active"],
           )}
-          onClick={() => navigate(link.path)}
+          style={{ ["--nav-accent" as string]: accent }}
+          onClick={() => navigate(path)}
         >
-          {link.label}
+          <span className={styles["chat-nav-card-icon"]}>{icon}</span>
+          <span className={styles["chat-nav-card-label"]}>{label}</span>
         </button>
       ))}
     </nav>
@@ -1221,9 +1269,10 @@ function _Chat() {
               {
                 ...createMessage({
                   role: "assistant",
-                  content: "……",
+                  content: "",
                 }),
                 preview: true,
+                streaming: true,
               },
             ]
           : [],
@@ -1756,11 +1805,23 @@ function _Chat() {
                               </div>
                             )}
                           </div>
-                          {message?.tools?.length == 0 && showTyping && (
-                            <div className={styles["chat-message-status"]}>
-                              {Locale.Chat.Typing}
-                            </div>
-                          )}
+                          {message?.tools?.length == 0 &&
+                            showTyping &&
+                            !message.preview && (
+                              <div className={styles["chat-message-status"]}>
+                                {Locale.Chat.Typing}
+                              </div>
+                            )}
+                          {/* 加载预览：骨架屏替代纯文字"……" */}
+                          {message.preview &&
+                            message.role === "assistant" &&
+                            message.content.length === 0 && (
+                              <div className={styles["chat-message-skeleton"]}>
+                                <div className={styles["skeleton-line"]} />
+                                <div className={styles["skeleton-line"]} />
+                                <div className={styles["skeleton-line"]} />
+                              </div>
+                            )}
                           {/*@ts-ignore*/}
                           {message?.tools?.length > 0 && (
                             <div className={styles["chat-message-tools"]}>
@@ -1854,6 +1915,20 @@ function _Chat() {
                     </Fragment>
                   );
                 })}
+              {/* empty-state: 新会话引导（仅当没有任何用户消息时） */}
+              {session.messages.length === 0 && !isLoading && (
+                <div className={styles["chat-empty-state"]}>
+                  <div className={styles["chat-empty-state-icon"]}>
+                    <RobotIcon />
+                  </div>
+                  <div className={styles["chat-empty-state-title"]}>
+                    五举煤业安全专家
+                  </div>
+                  <div className={styles["chat-empty-state-hint"]}>
+                    输入作业内容，获取标准流程、风险分析和管控措施
+                  </div>
+                </div>
+              )}
             </div>
             <div className={styles["chat-input-panel"]}>
               <ChatNavBar />

@@ -45,8 +45,8 @@
 .chat-input-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 5px;
+  gap: 6px;
+  margin-bottom: 10px;
 
   &-end {
     display: flex;
@@ -56,28 +56,46 @@
 
   .chat-input-action {
     display: inline-flex;
-    border-radius: 20px;
+    border-radius: 8px;
     font-size: 12px;
+    font-weight: 500;
     background-color: var(--white);
     color: var(--black);
-    border: var(--border-in-light);
+    border: 1px solid transparent;
     padding: 4px 10px;
-    animation: slide-in ease 0.3s;
-    box-shadow: var(--card-shadow);
+    animation: slide-in 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
     align-items: center;
-    height: 16px;
+    height: 18px;
     overflow: visible;
     white-space: nowrap;
+    transition:
+      transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+      border-color 0.2s ease;
+    user-select: none;
 
     .text {
       white-space: nowrap;
       padding-left: 5px;
-      opacity: 1;
-      transform: translateX(0);
+      opacity: 0.7;
+      font-weight: 500;
     }
 
     &:hover {
-      opacity: 0.8;
+      transform: translateY(-1px);
+      border-color: var(--bar-color);
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    &:active {
+      transform: scale(0.97);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition-duration: 0.08s;
     }
 
     .text,
@@ -408,6 +426,73 @@
   margin-top: 5px;
 }
 
+/* skeleton loader — 匹配消息气泡形状的闪烁占位 */
+.chat-message-skeleton {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .skeleton-line {
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 0%,
+      rgba(0, 0, 0, 0.1) 40%,
+      rgba(0, 0, 0, 0.06) 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+
+    &:nth-child(1) { width: 85%; }
+    &:nth-child(2) { width: 60%; }
+    &:nth-child(3) { width: 75%; }
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* empty-state — 新会话引导区 */
+.chat-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  gap: 8px;
+
+  .chat-empty-state-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--second);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .chat-empty-state-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .chat-empty-state-hint {
+    font-size: 12px;
+    color: var(--black);
+    opacity: 0.45;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+}
+
 .chat-message-tools {
   font-size: 12px;
   color: #aaa;
@@ -541,56 +626,213 @@
   }
 }
 
-/* 功能导航条——放在对话框输入框上面，文字按钮 */
+/*
+ * 功能导航条——图标卡片式
+ * 设计语言：工业安全平台 — 克制、稳重、可读性优先
+ * 参考：redesign-existing-projects + high-end-visual-design
+ * 约束：不使用 Tailwind，SCSS Module，尊重现有 --primary 色系
+ */
+$nav-easing: cubic-bezier(0.32, 0.72, 0, 1);    /* premium deceleration */
+$nav-easing-snap: cubic-bezier(0.16, 1, 0.3, 1); /* spring-like snap */
+
 .chat-nav-bar {
   display: flex;
-  gap: 6px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  padding: 2px 4px;  /* room for shadow bloom on focus cards */
 }
 
-.chat-nav-link {
-  padding: 6px 14px;
+/*
+ * 卡片按钮 — 图标在上，文字在下，模块色强调
+ * 借鉴 high-end "Double-Bezel" 的深度层次：
+ *   卡片本体为 inner core，box-shadow 替代 outer shell
+ */
+.chat-nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 14px;
+  min-width: 60px;
   border-radius: 14px;
-  border: var(--border-in-light);
+  border: 1px solid transparent;
   background: var(--white);
-  color: var(--black);
-  font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);  /* inner highlight — depth cue */
+  transition:
+    transform 0.35s $nav-easing,
+    box-shadow 0.35s $nav-easing,
+    border-color 0.25s $nav-easing-snap;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 
-  &:hover {
-    background: var(--hover-color);
+  /* 顶部彩色强调线 — 默认不可见 */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 2.5px;
+    border-radius: 0 0 3px 3px;
+    background: transparent;
+    transition: background 0.3s $nav-easing-snap;
   }
 
-  &.chat-nav-link-active {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
+  /* hover — 轻微上浮 + 阴影加深 */
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  /* focus-visible — 键盘导航可见焦点环 */
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* active/press — 物理按压反馈，scale 触感 */
+  &:active {
+    transform: scale(0.96);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition-duration: 0.1s;
+  }
+
+  /* 当前激活态 — 彩色顶部线 + 边框着色 + 图标点亮 + 色调阴影 */
+  &.chat-nav-card-active {
+    border-color: var(--nav-accent);
+    /* 阴影染上模块色，非纯黑 */
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    /* 微弱的模块色背景 tint */
+    background: var(--white);
+    background: color-mix(in srgb, var(--nav-accent) 6%, var(--white));
+    /* 不跟随 hover 上浮，保持锚定感 */
+    transform: none;
+
+    &::before {
+      background: var(--nav-accent);
+    }
+
+    .chat-nav-card-icon {
+      color: var(--nav-accent);
+    }
+
+    .chat-nav-card-label {
+      color: var(--nav-accent);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    &:hover {
+      transform: none; // 激活态不浮动，传达"当前位置"的锚定感
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
   }
 }
 
+.chat-nav-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--black);
+  opacity: 0.5;
+  transition:
+    opacity 0.25s $nav-easing-snap,
+    color 0.25s $nav-easing-snap;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.chat-nav-card:hover .chat-nav-card-icon {
+  opacity: 0.7;
+}
+
+.chat-nav-card-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--black);
+  opacity: 0.5;
+  transition:
+    opacity 0.25s $nav-easing-snap,
+    color 0.25s $nav-easing-snap;
+  letter-spacing: 0.02em;
+}
+
+.chat-nav-card:hover .chat-nav-card-label {
+  opacity: 0.7;
+}
+
+/* ---- mobile ---- */
 @media only screen and (max-width: 600px) {
   .chat-nav-bar {
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 10px;
+    /* 移动端水平可滚，避免换行挤压 */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
   }
 
-  .chat-nav-link {
-    padding: 5px 10px;
-    font-size: 12px;
+  .chat-nav-card {
+    padding: 7px 10px;
+    min-width: 50px;
+    border-radius: 12px;
+    gap: 2px;
+    flex-shrink: 0; /* 不压缩卡片 */
+  }
+
+  .chat-nav-card-icon {
+    width: 22px;
+    height: 22px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .chat-nav-card-label {
+    font-size: 10px;
+    letter-spacing: 0.01em;
   }
 }
 
 .chat-input-panel {
   position: relative;
   width: 100%;
-  padding: 20px;
-  padding-top: 10px;
+  padding: 12px 16px 16px;
   box-sizing: border-box;
   flex-direction: column;
   border-top: var(--border-in-light);
   box-shadow: var(--card-shadow);
+  background: var(--gray);
 
   .chat-input-actions {
     .chat-input-action {
@@ -657,8 +899,10 @@
   cursor: text;
   display: flex;
   flex: 1;
-  border-radius: 10px;
+  border-radius: 12px;
   border: var(--border-in-light);
+  background: var(--white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chat-input-panel-inner-attach {
@@ -666,26 +910,32 @@
 }
 
 .chat-input-panel-inner:has(.chat-input:focus) {
-  border: 1px solid var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 147, 171, 0.1);
 }
 
 .chat-input {
   height: 100%;
   width: 100%;
-  border-radius: 10px;
+  border-radius: 12px;
   border: none;
-  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.03);
-  background-color: var(--white);
+  background: transparent;
   color: var(--black);
   font-family: inherit;
-  padding: 10px 90px 10px 14px;
+  padding: 12px 90px 12px 16px;
   resize: none;
   outline: none;
   box-sizing: border-box;
   min-height: 68px;
+  line-height: 1.5;
 }
 
 .chat-input:focus {
+}
+
+.chat-input::placeholder {
+  color: var(--black);
+  opacity: 0.35;
 }
 
 .chat-input-send {

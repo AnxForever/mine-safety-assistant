@@ -9,15 +9,16 @@ import React from "react";
 export interface QuickLink {
   path: string;
   label: string;
+  icon?: React.ReactNode;
 }
 
 /** 平台模块快捷导航（每个业务页面都带，当前页高亮） */
 export const PLATFORM_LINKS: QuickLink[] = [
-  { path: "/chat", label: "问问题" },
+  { path: "/chat", label: "问AI" },
   { path: "/knowledge", label: "查风险" },
   { path: "/hazard", label: "记隐患" },
   { path: "/exam", label: "考一考" },
-  { path: "/meeting", label: "开班前会" },
+  { path: "/meeting", label: "班前会" },
   { path: "/dashboard", label: "看数据" },
 ];
 
@@ -61,8 +62,7 @@ export function PageShell(props: {
               key={link.path}
               className={clsx(
                 styles["quick-link"],
-                location.pathname === link.path &&
-                  styles["quick-link-active"],
+                location.pathname === link.path && styles["quick-link-active"],
               )}
               onClick={() => navigate(link.path)}
             >
