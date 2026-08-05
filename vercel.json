@@ -1,11 +1,5 @@
 {
     "github": {
         "silent": true
-    },
-    "ignoredBuilds": [
-        {
-            "description": "Skip preview deploys for dependabot branches",
-            "script": "[[ $VERCEL_GIT_COMMIT_REF == dependabot/* ]]"
-        }
-    ]
+    }
 }
