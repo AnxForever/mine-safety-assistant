@@ -152,6 +152,48 @@
   font-size: 11px;
 }
 
+/* 需办票徽标——琥珀色底，提示作业票制度 */
+.approval-badge {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(224, 145, 42, 0.14);
+  color: #b5731a;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 审批信息卡片 */
+.approval-card {
+  border: var(--border-in-light);
+  border-left: 3px solid #d9922a;
+  border-radius: 8px;
+  background: var(--gray);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.approval-row {
+  display: flex;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.approval-label {
+  width: 56px;
+  flex-shrink: 0;
+  color: var(--black);
+  opacity: 0.55;
+}
+
+.approval-value {
+  color: var(--black);
+  font-weight: 500;
+}
+
 .risk-summary {
   font-size: 12px;
   color: var(--black);

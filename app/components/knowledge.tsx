@@ -135,9 +135,7 @@ function OpsTab() {
           key={op.id}
           op={op}
           expanded={expandedId === op.id}
-          onToggle={() =>
-            setExpandedId(expandedId === op.id ? null : op.id)
-          }
+          onToggle={() => setExpandedId(expandedId === op.id ? null : op.id)}
         />
       ))}
     </div>
@@ -161,6 +159,14 @@ function OpCard(props: {
           <span className={styles["card-position"]}>{op.position}</span>
         </div>
         <div className={styles["card-meta"]}>
+          {op.approval && (
+            <span
+              className={styles["approval-badge"]}
+              title={`${op.approval.ticket}：${op.approval.department} · ${op.approval.leadTime} · ${op.approval.validity}`}
+            >
+              需办票
+            </span>
+          )}
           {op.categories.map((cat) => (
             <span key={cat} className={styles.tag}>
               {cat}
@@ -174,6 +180,37 @@ function OpCard(props: {
 
       {expanded && (
         <div className={styles["card-detail"]}>
+          {op.approval && (
+            <>
+              <h3>📋 作业审批</h3>
+              <div className={styles["approval-card"]}>
+                <div className={styles["approval-row"]}>
+                  <span className={styles["approval-label"]}>作业票</span>
+                  <span className={styles["approval-value"]}>
+                    {op.approval.ticket}
+                  </span>
+                </div>
+                <div className={styles["approval-row"]}>
+                  <span className={styles["approval-label"]}>审批部门</span>
+                  <span className={styles["approval-value"]}>
+                    {op.approval.department}
+                  </span>
+                </div>
+                <div className={styles["approval-row"]}>
+                  <span className={styles["approval-label"]}>提前办理</span>
+                  <span className={styles["approval-value"]}>
+                    {op.approval.leadTime}
+                  </span>
+                </div>
+                <div className={styles["approval-row"]}>
+                  <span className={styles["approval-label"]}>有效期</span>
+                  <span className={styles["approval-value"]}>
+                    {op.approval.validity}
+                  </span>
+                </div>
+              </div>
+            </>
+          )}
           <h3>⚠️ 风险辨识</h3>
           <table className={styles["risk-table"]}>
             <thead>
@@ -237,10 +274,7 @@ function CasesTab() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const cases = useMemo(
-    () =>
-      keyword
-        ? searchAccidentCases(keyword)
-        : getAllAccidentCases(),
+    () => (keyword ? searchAccidentCases(keyword) : getAllAccidentCases()),
     [keyword],
   );
 
@@ -349,7 +383,9 @@ function RegsTab() {
                 styles.chip,
                 category === cat && styles["chip-active"],
               )}
-              onClick={() => setCategory(cat === "全部" ? "全部" : (cat as RiskCategory))}
+              onClick={() =>
+                setCategory(cat === "全部" ? "全部" : (cat as RiskCategory))
+              }
             >
               {cat}
             </button>

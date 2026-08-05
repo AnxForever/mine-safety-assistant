@@ -78,6 +78,12 @@ export const STANDARD_OPERATIONS: StandardOperation[] = [
       "GB 6722《爆破安全规程》",
       "《民用爆炸物品安全管理条例》",
     ],
+    approval: {
+      ticket: "爆破作业票",
+      department: "安监部门",
+      leadTime: "24小时前",
+      validity: "当班有效",
+    },
   },
   {
     id: "roof-support",
@@ -148,6 +154,84 @@ export const STANDARD_OPERATIONS: StandardOperation[] = [
       "《煤矿安全规程》“掘进”章节",
       "GB 50086《岩土锚杆与喷射混凝土支护工程技术规范》",
     ],
+  },
+  {
+    id: "water-probing",
+    title: "探放水作业",
+    alias: ["探水", "放水", "探放水", "老空水"],
+    position: "探放水工（经防治水专项培训合格）",
+    categories: ["水害", "瓦斯"],
+    risks: [
+      {
+        name: "钻孔误穿老空积水区",
+        category: "水害",
+        level: "高",
+        consequence: "突水淹井，人员伤亡",
+      },
+      {
+        name: "钻透积水区后涌水失控",
+        category: "水害",
+        level: "高",
+        consequence: "矿井水害事故",
+      },
+      {
+        name: "透水预兆发现不及时",
+        category: "水害",
+        level: "中",
+        consequence: "撤人不及，人员被困",
+      },
+      {
+        name: "钻孔涌出瓦斯",
+        category: "瓦斯",
+        level: "中",
+        consequence: "瓦斯超限、积聚爆炸",
+      },
+    ],
+    phases: [
+      {
+        phase: "作业前",
+        steps: [
+          "由地测部门编制探放水设计，明确钻孔位置、方位、倾角、孔深及超前距，经矿总工程师审批",
+          "检查钻机、孔口管、闸阀完好，备足封孔材料，试验排水系统能力满足最大涌水要求",
+          "核实积水线、探水线位置，确认超前距不小于规定值（老空积水区不小于30m）",
+          "撤出受水害威胁区域的人员和设备，切断受影响区域的动力电源",
+          "测定探水地点及回风风流瓦斯浓度，超限时先处理瓦斯再作业",
+        ],
+      },
+      {
+        phase: "作业中",
+        steps: [
+          "按设计方位、角度、孔深施工，钻探过程中设专人监视水情、瓦斯变化",
+          "发现钻孔水压、水量突然增大或顶钻、夹钻等透水预兆，立即停止钻进，不得拔出钻杆",
+          "钻孔出水后按规程控制放水速度，保持排水设备连续运转，观测水情变化",
+          "保持探水地点通风正常，瓦斯浓度超限立即撤人处理",
+        ],
+      },
+      {
+        phase: "作业后",
+        steps: [
+          "放水结束按设计要求封孔或留设孔口闸阀，做好孔口管理",
+          "如实填写探放水记录，报地测部门存档，异常情况立即汇报",
+          "确认无水害威胁后方可恢复掘进或生产作业",
+        ],
+      },
+    ],
+    plainReminders: [
+      "老空积水不探明，掘进就是往水坑里钻",
+      "见水先停钻别拔杆，杆一拔水就跟着出来",
+      "水变浑、水量变大，先撤人再汇报，一样不能少",
+      "排水泵不顶用，探放水就是自己放水淹自己",
+    ],
+    regulations: [
+      "《煤矿防治水细则》探放水相关规定",
+      "《煤矿安全规程》“防治水”章节",
+    ],
+    approval: {
+      ticket: "探放水作业票",
+      department: "地测部门",
+      leadTime: "24小时前",
+      validity: "单项工程",
+    },
   },
   {
     id: "gas-check",
@@ -282,6 +366,12 @@ export const STANDARD_OPERATIONS: StandardOperation[] = [
       "《煤矿安全规程》“井下电气焊”相关规定",
       "GB 30871《危险化学品企业特殊作业安全规范》（动火作业）",
     ],
+    approval: {
+      ticket: "动火作业票",
+      department: "安监部门",
+      leadTime: "24小时前",
+      validity: "当班有效",
+    },
   },
   {
     id: "electric-repair",
@@ -352,6 +442,12 @@ export const STANDARD_OPERATIONS: StandardOperation[] = [
       "《煤矿安全规程》“电气”章节",
       "《煤矿安全规程》停送电相关规定",
     ],
+    approval: {
+      ticket: "停送电作业票",
+      department: "机电部门",
+      leadTime: "2小时前",
+      validity: "当班有效",
+    },
   },
   {
     id: "hoist-repair",

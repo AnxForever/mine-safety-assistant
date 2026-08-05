@@ -1,7 +1,12 @@
 // 安全看板 - 统计纯函数
 // 输入各模块数据数组，输出看板统计数据（不直接依赖 store，便于单元测试）
 
-import { HazardRecord, HazardLevel, HazardStatus, isOverdue } from "../store/hazard";
+import {
+  HazardRecord,
+  HazardLevel,
+  HazardStatus,
+  isOverdue,
+} from "../store/hazard";
 import { ExamRecord } from "../store/exam";
 import { PreShiftMeeting, Shift } from "../store/meeting";
 import {
@@ -36,8 +41,7 @@ export function hazardStats(
   hazards: HazardRecord[],
   now = Date.now(),
 ): HazardStats {
-  const count = (fn: (h: HazardRecord) => boolean) =>
-    hazards.filter(fn).length;
+  const count = (fn: (h: HazardRecord) => boolean) => hazards.filter(fn).length;
 
   const byStatus: { status: string; count: number }[] = (
     ["待整改", "整改中", "待验收", "已销号"] as HazardStatus[]
@@ -124,7 +128,14 @@ export interface ExamStats {
 
 export function examStats(records: ExamRecord[]): ExamStats {
   if (records.length === 0) {
-    return { attempts: 0, passedCount: 0, passRate: 0, avgRatio: 0, bestScore: 0, latest: null };
+    return {
+      attempts: 0,
+      passedCount: 0,
+      passRate: 0,
+      avgRatio: 0,
+      bestScore: 0,
+      latest: null,
+    };
   }
   const totalRatio = records.reduce((s, r) => s + r.score / r.total, 0);
   return {
@@ -158,6 +169,42 @@ export function meetingStats(meetings: PreShiftMeeting[]): MeetingStats {
     remindersTold: meetings.reduce((s, m) => s + m.reminders.length, 0),
     byShift,
   };
+}
+
+export interface TrendDay {
+  /** "8-03" 格式日期标签 */
+  date: string;
+  /** 星期几 */
+  weekday: string;
+  /** 当天新登记隐患数 */
+  added: number;
+  /** 当天销号数 */
+  closed: number;
+}
+
+/** 近 7 天隐患办理趋势（按天聚合新增登记与销号，供看板折线图） */
+export function hazardTrend7d(
+  hazards: HazardRecord[],
+  now = Date.now(),
+): TrendDay[] {
+  const week = "日一二三四五六";
+  const days: TrendDay[] = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    d.setHours(0, 0, 0, 0);
+    const start = d.getTime();
+    const end = start + 86400000;
+    const inRange = (t: number | undefined) =>
+      t !== undefined && t >= start && t < end;
+    days.push({
+      date: `${d.getMonth() + 1}-${String(d.getDate()).padStart(2, "0")}`,
+      weekday: `周${week[d.getDay()]}`,
+      added: hazards.filter((h) => inRange(h.createdAt)).length,
+      closed: hazards.filter((h) => inRange(h.verifiedAt)).length,
+    });
+  }
+  return days;
 }
 
 /** 分类统计取前 N 项，其余折叠为"其他" */

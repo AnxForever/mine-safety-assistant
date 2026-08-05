@@ -32,6 +32,18 @@ export interface PhaseSteps {
   steps: string[];
 }
 
+/** 作业审批要求（作业票制度，按建设方案 3.3 审批流程设计） */
+export interface ApprovalRequirement {
+  /** 作业票名称，如 "动火作业票" */
+  ticket: string;
+  /** 审批部门 */
+  department: string;
+  /** 提前办理时限，如 "24小时前" */
+  leadTime: string;
+  /** 票面有效期，如 "当班有效" */
+  validity: string;
+}
+
 /** 标准作业条目 */
 export interface StandardOperation {
   id: string;
@@ -51,6 +63,8 @@ export interface StandardOperation {
   plainReminders: string[];
   /** 法规依据 */
   regulations: string[];
+  /** 作业审批要求（需办理作业票的作业必填，其余省略） */
+  approval?: ApprovalRequirement;
 }
 
 /** 事故案例条目（事故案例库，用于警示教育与培训） */
